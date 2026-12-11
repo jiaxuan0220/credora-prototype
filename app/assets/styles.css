@@ -1,0 +1,1170 @@
+/* =========================================
+   CREDORA — Shared Design System
+   Design Identity: Pastel Intelligence
+   ========================================= */
+
+/* 1. Shared Colour Palette */
+
+:root {
+    /* Pistachio Day */
+    --background: #DFE8D7;
+    --surface: #F5F5E9;
+    --input: #FCFBF5;
+    --navigation: #DFE8D7;
+    --text: #354A38;
+    --muted: #61715B;
+    --border: #C4D2BD;
+    --accent: #527451;
+
+    /* Brand Colours */
+    --credora-jade: #B6D3AC;
+    --credora-cream: #F3E6CE;
+
+    /* Botanical Pastel */
+    --model-svm: #C4D9DF;
+    --model-ann: #E5B8B5;
+    --model-nb: #EBDDAD;
+    --model-dt: #D6CBE2;
+
+    /* Prediction Colours */
+    --default-text: #934A56;
+    --non-default-text: #345E48;
+
+    --pastel-text: #38343D;
+    --pastel-muted: #59535D;
+
+    /* Border Radius */
+    --radius-small: 8px;
+    --radius-medium: 12px;
+    --radius-large: 18px;
+
+    /* Spacing */
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+}
+
+/* 4. Page Layout */
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1680px;
+    width: 100%;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+}
+
+/* 5. Typography */
+
+h1, h2, h3 {
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 650;
+}
+
+h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* 6. Buttons */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    border-radius: var(--radius-small);
+    min-height: 42px;
+    font-weight: 600;
+    transition: all 0.18s ease;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    transform: translateY(-1px);
+}
+
+/* 7. Shared Card */
+
+.credora-card {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    padding: var(--spacing-large);
+}
+
+/* 8. Model Cards */
+
+.credora-model-card {
+    color: var(--pastel-text);
+    border-radius: var(--radius-medium);
+    padding: var(--spacing-large);
+}
+
+.credora-svm {
+    background: var(--model-svm);
+}
+
+.credora-ann {
+    background: var(--model-ann);
+}
+
+.credora-nb {
+    background: var(--model-nb);
+}
+
+.credora-dt {
+    background: var(--model-dt);
+}
+
+/* 9. Prediction Labels */
+
+.credora-default {
+    color: var(--default-text);
+    font-weight: 700;
+}
+
+.credora-non-default {
+    color: var(--non-default-text);
+    font-weight: 700;
+}
+
+/* 10. Responsive Layout */
+
+@media (max-width: 768px) {
+    [data-testid="stMainBlockContainer"] {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (max-width: 775px) {
+    .st-key-credora_navigation [role="radiogroup"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 8px;
+        width: 100%;
+        overflow: visible;
+    }
+
+    .st-key-credora_navigation button {
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+    }
+
+    .st-key-credora_navigation button,
+    .st-key-credora_navigation button p,
+    .st-key-credora_navigation button span {
+        font-size: 16px !important;
+    }
+}
+
+/* =========================================
+   11. UI Refinement
+   ========================================= */
+
+/* Compact Page Layout */
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+[data-testid="stVerticalBlock"] {
+    gap: 0.75rem;
+}
+
+
+/* Compact Typography */
+
+.stApp h1 {
+    font-size: 2rem;
+    font-weight: 650;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.stApp h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.stApp h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+
+/* Primary Button Contrast */
+
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background-color: #B6D3AC;
+    color: #294638;
+    border: 1px solid #B6D3AC;
+}
+
+button[data-testid="stBaseButton-primary"] p,
+button[data-testid="stBaseButton-primaryFormSubmit"] p {
+    color: #294638;
+    font-weight: 600;
+}
+
+
+/* Metric Card Surface */
+
+[data-testid="stVerticalBlockBorderWrapper"]:has(
+    [data-testid="stMetric"]
+) {
+    background-color: var(--secondary-background-color);
+    border-radius: 12px;
+}
+
+
+/* Compact Model Cards */
+
+.credora-model-card {
+    padding: 18px 22px;
+    min-height: 100px;
+}
+
+
+/* Input Widget Corners */
+
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input {
+    border-radius: 8px;
+}
+
+
+/* Footer Spacing */
+
+hr {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   12. Top Navigation
+   ========================================= */
+
+.credora-brand {
+    font-size: 30px;
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.credora-brand-subtitle {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    opacity: 0.65;
+    margin-top: 5px;
+}
+
+/* Navigation Control */
+
+[data-testid="stSegmentedControl"] button {
+    min-height: 38px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Prevent content from sitting under the header */
+
+[data-testid="stMainBlockContainer"] {
+    padding-top: 3.5rem;
+}
+
+/* =========================================
+   13. Borderless Editorial Navigation
+   ========================================= */
+
+.st-key-credora_navigation {
+    padding: 8px 0 16px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+    margin-bottom: 12px;
+}
+
+/* Brand */
+
+.credora-brand {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.credora-brand-subtitle {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+}
+
+/* Remove Native Navigation Borders */
+
+.st-key-credora_navigation [role="group"],
+.st-key-credora_navigation [data-baseweb="button-group"] {
+    display: flex;
+    width: 100%;
+    gap: 20px;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Navigation Buttons */
+
+.st-key-credora_navigation button {
+    flex: 1;
+    min-height: 48px;
+    padding: 10px 16px;
+
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    font-size: 20px !important;
+    font-weight: 500 !important;
+}
+
+/* Navigation Text */
+
+.st-key-credora_navigation button p,
+.st-key-credora_navigation button span {
+    font-size: 20px !important;
+    font-weight: inherit !important;
+}
+
+/* Selected Page */
+
+.st-key-credora_navigation button[aria-pressed="true"] {
+    color: var(--primary-color, #B6D3AC) !important;
+    background: transparent !important;
+    font-weight: 650 !important;
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 2px;
+}
+
+/* Hover Effect */
+
+.st-key-credora_navigation button:hover {
+    background: transparent !important;
+    opacity: 0.7;
+}
+
+/* Keyboard Focus */
+
+.st-key-credora_navigation button:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.st-key-credora_navigation button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Reserved Theme Toggle Space */
+
+.credora-theme-placeholder {
+    min-height: 40px;
+}
+
+/* =========================================
+   15. Prediction Workspace
+   ========================================= */
+
+.prediction-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: var(--text-color);
+    opacity: 0.65;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.prediction-heading {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 3.2vw, 48px);
+    font-weight: 400;
+    letter-spacing: -1.8px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.prediction-subheading {
+    font-size: 15px;
+    opacity: 0.7;
+    margin-bottom: 24px;
+}
+
+
+/* Model Agreement */
+
+.agreement-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    padding: 26px 30px;
+    margin: 12px 0 24px;
+    border-radius: 14px;
+    background: var(--secondary-background-color);
+}
+
+.analysis-label {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    opacity: 0.65;
+}
+
+.agreement-title {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.analysis-muted {
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+.agreement-distribution {
+    width: 35%;
+}
+
+.agreement-bar {
+    display: flex;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    gap: 4px;
+}
+
+.agreement-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+
+/* Comparison Table */
+
+.comparison-wrapper {
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 20px 12px;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid rgba(128,128,128,0.18);
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+    text-align: left;
+}
+
+.model-table-heading {
+    color: #38343D;
+    border-radius: 7px;
+    padding: 13px;
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.comparison-label {
+    opacity: 0.7;
+    font-size: 14px;
+}
+
+.comparison-table tbody tr:nth-child(2)
+td:not(:first-child) {
+    font-size: 26px;
+    font-weight: 600;
+}
+
+
+/* Individual Model Result */
+
+.individual-result {
+    border-radius: 14px;
+    padding: 28px 32px;
+    color: #38343D;
+    min-height: 260px;
+}
+
+.result-label {
+    color: #59535D;
+    font-size: 13px;
+}
+
+.result-class {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin: 12px 0 4px;
+}
+
+.result-divider {
+    height: 1px;
+    background: rgba(56,52,61,0.2);
+    margin: 22px 0;
+}
+
+.result-score {
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 800px) {
+
+    .agreement-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .agreement-distribution {
+        width: 100%;
+    }
+
+    .comparison-table {
+        min-width: 650px;
+    }
+}
+
+/* =========================================
+   16. Model Selector Tabs
+   ========================================= */
+
+.st-key-prediction_workspace [role="tablist"] {
+    display: flex;
+    width: 100%;
+    gap: 24px;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.st-key-prediction_workspace [role="tab"] {
+    flex: 1;
+    justify-content: center;
+    min-height: 58px;
+    padding: 14px 20px;
+
+    font-size: 22px !important;
+    font-weight: 500;
+
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    box-shadow: none !important;
+}
+
+.st-key-prediction_workspace [role="tab"] p {
+    font-size: 22px !important;
+    font-weight: inherit !important;
+}
+
+
+/* Remove native tab highlight */
+
+.st-key-prediction_workspace
+[data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
+
+/* Compare All */
+
+.st-key-prediction_workspace
+[role="tab"]:nth-child(1) {
+    flex: 1.5;
+    --model-color: #B6D3AC;
+    --model-ink: #416B57;
+}
+
+
+/* SVM */
+
+.st-key-prediction_workspace
+[role="tab"]:nth-child(2) {
+    --model-color: #C4D9DF;
+    --model-ink: #365D78;
+}
+
+
+/* ANN */
+
+.st-key-prediction_workspace
+[role="tab"]:nth-child(3) {
+    --model-color: #E5B8B5;
+    --model-ink: #934A56;
+}
+
+
+/* NB */
+
+.st-key-prediction_workspace
+[role="tab"]:nth-child(4) {
+    --model-color: #EBDDAD;
+    --model-ink: #806921;
+}
+
+
+/* DT */
+
+.st-key-prediction_workspace
+[role="tab"]:nth-child(5) {
+    --model-color: #D6CBE2;
+    --model-ink: #685482;
+}
+
+
+/* Active Model */
+
+.st-key-prediction_workspace
+[role="tab"][aria-selected="true"] {
+    color: var(--text-color) !important;
+    border-bottom: 3px solid var(--model-color) !important;
+    font-weight: 650 !important;
+}
+
+
+/* Hover */
+
+.st-key-prediction_workspace [role="tab"]:hover {
+    background: rgba(128, 128, 128, 0.06) !important;
+}
+
+
+/* Remove mouse-click focus box */
+
+.st-key-prediction_workspace
+[role="tab"]:focus:not(:focus-visible) {
+    outline: none !important;
+    box-shadow: none !important;
+}
+/* 17. Unified editorial typography and workspace refinements */
+:root { --font-body: Inter, "Segoe UI", Arial, sans-serif; --font-display: Georgia, serif; }
+.stApp, .stApp p, .stApp input, .stApp button, .stApp label,
+[data-baseweb="select"], [data-baseweb="popover"], [role="listbox"], [role="option"] { font-family: var(--font-body); }
+.stApp h1 { font-family: var(--font-display); font-size: 42px; font-weight: 400; }
+.stApp h2, .stApp h3, .stApp h4 { font-family: var(--font-body); font-weight: 600; }
+.st-key-credora_navigation button, .st-key-credora_navigation button p, .st-key-credora_navigation button span { font-family: var(--font-display) !important; font-size: 21px !important; }
+.st-key-credora_navigation button[aria-pressed="true"] { color: var(--text) !important; }
+.credora-brand { font-weight: 400; }
+.prediction-eyebrow, .analysis-label, .analysis-muted, .prediction-subheading { color: var(--muted); opacity: 1; }
+.prediction-subheading { margin-bottom: 12px; }
+[data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stNumberInput"] [data-baseweb="input"] { background: var(--input); }
+[data-testid="stSelectbox"] label p, [data-testid="stNumberInput"] label p { font-size: 14px; font-weight: 500; }
+:is(.st-key-validation_LIMIT_BAL, .st-key-validation_AGE, .st-key-financial_history_scroll) [data-testid="stTextInput"] [data-baseweb="input"] {
+    background: var(--input);
+}
+
+:is(.st-key-validation_AGE, .st-key-validation_BILL_AMT1) [data-testid="stTextInput"] label p {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.st-key-prediction_workspace [role="tablist"] { gap: 8px; margin: 8px 0 12px; }
+.st-key-prediction_workspace [role="tab"] { min-height: 46px; padding: 9px 12px; border-radius: 8px !important; }
+.st-key-prediction_workspace [role="tab"], .st-key-prediction_workspace [role="tab"] p { font-family: var(--font-display) !important; font-size: 20px !important; }
+.st-key-prediction_workspace [role="tab"][aria-selected="true"] { background: var(--model-color) !important; color: var(--model-ink) !important; border-bottom: 3px solid transparent !important; }
+.st-key-prediction_workspace [role="tab"][aria-selected="true"] p { color: var(--model-ink) !important; }
+.model-name { font-family: var(--font-display); font-size: 30px; color: var(--text); margin: 4px 0 12px; }
+.agreement-panel { background: var(--surface); padding: 18px 24px; margin: 4px 0 12px; }
+.agreement-title { margin: 4px 0; }
+.comparison-wrapper { padding: 0; }
+.comparison-table th, .comparison-table td { padding: 12px 10px; }
+.comparison-table tbody tr:nth-child(2) td:not(:first-child) { font-size: 23px; }
+.status-pill { display: inline-block; padding: 5px 12px; border-radius: 20px; font-weight: 600; font-size: 13px; }
+.status-pill.default { background: #F0D7D5; color: #743D46; }
+.status-pill.non-default { background: #C9DFC4; color: #345E48; }
+.individual-result { min-height: 280px; padding: 24px 28px; box-sizing: border-box; }
+.individual-result .result-label, .individual-result .result-score { color: inherit; }
+.individual-result .result-label { font-size: 13px; }
+.result-divider { background: currentColor; opacity: .22; margin: 16px 0; }
+.result-score { font-size: 36px; font-variant-numeric: tabular-nums; }
+[class*="st-key-mechanism_"] { background: var(--surface); border-radius: 14px; min-height: 280px; padding: 16px; box-sizing: border-box; }
+.threshold-track { height: 14px; border-radius: 8px; position: relative; margin: 20px 8px 12px; }
+.threshold-marker { position: absolute; top: -7px; height: 28px; border-left: 2px dashed #354A38; }
+.score-marker { position: absolute; top: 0; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; background: #354A38; border: 2px solid white; }
+.threshold-legend { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; font-weight: 600; }
+[data-testid="stVerticalBlockBorderWrapper"]:has([data-testid="stMetric"]) { background: var(--surface); }
+@media(max-width: 768px) { .stApp h1 { font-size: 32px; } .st-key-prediction_workspace [role="tab"], .st-key-prediction_workspace [role="tab"] p { font-size: 15px !important; } }
+
+/* Prediction page final result refinements */
+.form-heading {font-family:var(--font-display);font-size:25px;color:var(--text);margin:4px 0 8px;}
+.financial-label {padding:8px 12px;border-radius:8px;color:#354A38;font-weight:600;font-size:14px;}
+.agreement-labels {margin:0 0 10px;align-items:baseline;}
+.agreement-labels strong {font-size:28px;font-weight:600;}
+.agreement-bar {background:var(--border);gap:0;}
+.result-grid {display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin:8px 0 16px;align-items:stretch;}
+.result-grid .individual-result {min-height:240px;}
+.mechanism-card,.explanation-card,.target-card,.evaluation-card {background:var(--surface);border-radius:12px;padding:20px;color:var(--text);}
+.mechanism-title {font-family:var(--font-display);font-size:25px;margin:12px 0;}
+.mechanism-values {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;font-size:13px;}
+.mechanism-values strong {display:block;font-size:29px;font-weight:600;margin-top:5px;}
+.evaluation-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0;}
+.evaluation-card {padding:16px;}
+.evaluation-value {font-size:26px;font-weight:600;margin:8px 0;}
+.metric-track {height:6px;background:#DDDCD2;border-radius:6px;position:relative;margin:12px 0 4px;}
+.metric-track div {height:100%;border-radius:6px;}
+.metric-target {position:absolute;top:-4px;height:14px;border-left:2px dashed #527451;}
+.target-heading {font-family:var(--font-display);font-size:23px;display:flex;justify-content:space-between;margin-bottom:12px;}
+.target-heading span {font-family:var(--font-body);font-size:16px;font-weight:600;}
+.target-row {display:flex;justify-content:space-between;padding:6px 0;font-size:14px;}
+.target-met {color:#345E48;}.target-unmet {color:#934A56;}.target-pending {color:#61715B;}
+.target-card .analysis-muted {margin-top:8px;}
+@media(max-width:800px){.result-grid{grid-template-columns:1fr;}.evaluation-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Improve secondary text readability */
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    color: #61715B !important;
+    opacity: 1 !important;
+}
+
+/* 18. Navigation Active State */
+
+.st-key-credora_navigation button {
+    position: relative;
+    transition: color 0.2s ease;
+    color: var(--text) !important;
+}
+
+.st-key-credora_navigation button[aria-pressed="true"],
+.st-key-credora_navigation button[data-testid="stBaseButton-segmented_controlActive"] {
+    color: #416B57 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+.st-key-credora_navigation button[aria-pressed="true"]::after,
+.st-key-credora_navigation button[data-testid="stBaseButton-segmented_controlActive"]::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 25%;
+    right: 25%;
+    height: 3px;
+    background: #527451;
+    border-radius: 3px;
+}
+
+.st-key-credora_navigation button:hover {
+    color: #527451 !important;
+    opacity: 1;
+}
+
+/* Remove sidebar completely */
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* Remove native navigation separators */
+.st-key-credora_navigation button::before {
+    display: none !important;
+    content: none !important;
+}
+
+.st-key-credora_navigation button:not([aria-pressed="true"])::after {
+    display: none !important;
+    content: none !important;
+}
+
+.st-key-credora_navigation [role="group"] > *,
+.st-key-credora_navigation [data-baseweb="button-group"] > * {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Prediction Model Selector */
+
+.st-key-prediction_model_selector button {
+    flex: 1;
+    min-height: 52px;
+    border: none !important;
+    border-radius: 8px !important;
+    background: var(--surface) !important;
+    box-shadow: none !important;
+}
+
+.st-key-prediction_model_selector button p {
+    font-family: Georgia, serif !important;
+    font-size: 19px !important;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(1) {
+    --model-color: #B6D3AC;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(2) {
+    --model-color: #C4D9DF;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(3) {
+    --model-color: #E5B8B5;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(4) {
+    --model-color: #EBDDAD;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(5) {
+    --model-color: #D6CBE2;
+}
+
+.st-key-prediction_model_selector button[aria-pressed="true"] {
+    background: var(--model-color) !important;
+    font-weight: 600 !important;
+}
+
+.st-key-prediction_model_selector button::before,
+.st-key-prediction_model_selector button::after {
+    display: none !important;
+}
+
+/* Model Selector Spacing */
+
+.st-key-prediction_model_selector [role="group"],
+.st-key-prediction_model_selector [data-baseweb="button-group"] {
+    display: flex !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.st-key-prediction_model_selector button {
+    margin: 0 5px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    min-height: 52px !important;
+}
+
+/* Active Model Colour */
+
+.st-key-prediction_model_selector
+button[data-testid*="segmented_controlActive"],
+.st-key-prediction_model_selector
+button[aria-pressed="true"],
+.st-key-prediction_model_selector
+button[aria-checked="true"],
+.st-key-prediction_model_selector
+button[aria-selected="true"] {
+    background-color: var(--model-color, #B6D3AC) !important;
+    border-color: #527451 !important;
+    font-weight: 600 !important;
+}
+
+/* Hover Effect */
+
+.st-key-prediction_model_selector button:hover {
+    filter: brightness(0.97);
+    cursor: pointer;
+}
+
+/* Model Selector Text Colours */
+
+.st-key-prediction_model_selector button:nth-of-type(1) {
+    --model-ink: #345E48;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(2) {
+    --model-ink: #304D60;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(3) {
+    --model-ink: #613D43;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(4) {
+    --model-ink: #65552D;
+}
+
+.st-key-prediction_model_selector button:nth-of-type(5) {
+    --model-ink: #514363;
+}
+
+/* Unselected Text */
+
+.st-key-prediction_model_selector button,
+.st-key-prediction_model_selector button p {
+    color: #354A38 !important;
+}
+
+/* Selected Text */
+
+.st-key-prediction_model_selector
+button:is(
+    [data-testid*="segmented_controlActive"],
+    [aria-pressed="true"],
+    [aria-checked="true"],
+    [aria-selected="true"]
+),
+.st-key-prediction_model_selector
+button:is(
+    [data-testid*="segmented_controlActive"],
+    [aria-pressed="true"],
+    [aria-checked="true"],
+    [aria-selected="true"]
+) p {
+    color: var(--model-ink, #354A38) !important;
+    font-weight: 600 !important;
+}
+
+.st-key-financial_history_scroll p:has(> strong:only-child) {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .st-key-financial_history_scroll {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .st-key-financial_history_scroll [data-testid="stHorizontalBlock"] {
+        display: grid !important;
+        grid-template-columns: 150px repeat(6, 120px);
+        width: max-content !important;
+    }
+
+    .st-key-financial_history_scroll [data-testid="stColumn"] {
+        min-width: 0 !important;
+        width: auto !important;
+    }
+}
+
+/* Final navigation active state */
+.st-key-credora_navigation button:is([data-testid*="segmented_controlActive"], [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) {
+    background: #A9C5A0 !important;
+    border-radius: 8px !important;
+    color: #354A38 !important;
+}
+.st-key-credora_navigation button::after { display: none !important; }
+.st-key-credora_navigation button:is([data-testid*="segmented_controlActive"], [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"])::after { display: none !important; }
+/* Hide native sidebar controls, including collapsed variants */
+[data-testid="stSidebar"], [data-testid="stSidebarNav"],
+[data-testid="stSidebarCollapsedControl"], [data-testid="stSidebarCollapseButton"],
+[data-testid="collapsedControl"], [data-testid="stExpandSidebarButton"],
+button[aria-label="Open sidebar"], button[aria-label="Expand sidebar"] {
+    display: none !important;
+}
+
+/* Performance dashboard — scoped components */
+.perf-card {background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;color:var(--text);margin-bottom:12px;}
+.perf-card h3 {font-size:1.05rem;margin:0 0 8px;padding:0;color:var(--text);}
+.perf-muted {color:var(--muted);font-size:.85rem;}
+.perf-number {font-size:2rem;font-weight:650;line-height:1.35;font-variant-numeric:tabular-nums;}
+.perf-baseline-grid {display:grid;grid-template-columns:1fr 1fr 2fr;gap:20px;align-items:center;}
+.perf-chart-row {display:grid;grid-template-columns:65px minmax(0,1fr) 70px;gap:8px;align-items:center;margin:13px 0;font-size:.85rem;}
+.perf-chart-row strong {text-align:right;font-variant-numeric:tabular-nums;}
+.perf-track {height:26px;position:relative;background:var(--background);border-radius:5px;}
+.perf-bar {height:100%;border-radius:5px;}
+.perf-track i {position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--accent);}
+.perf-pending {display:block;text-align:center;color:var(--muted);font-size:.8rem;line-height:26px;}
+.perf-axis {display:flex;justify-content:space-between;margin:0 78px 12px 73px;font-size:.7rem;color:var(--muted);}
+.perf-table-wrap {overflow-x:auto;}
+.perf-table {width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap;}
+.perf-table th,.perf-table td {text-align:left;padding:13px 10px;border-bottom:1px solid var(--border);}
+.perf-table th {color:var(--muted);font-weight:600;}
+.perf-dot {display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;}
+.perf-pass {color:var(--non-default-text);font-weight:650;}
+.perf-fail {color:var(--default-text);font-weight:650;}
+.perf-matrix {display:grid;grid-template-columns:minmax(75px,.8fr) 1fr 1fr;gap:8px;align-items:center;text-align:center;font-size:.85rem;}
+.perf-cell {padding:16px 5px;border-radius:10px;color:#354A38;}
+.perf-cell.correct {background:#B6D3AC;}.perf-cell.alarm {background:#EED3C6;}.perf-cell.missed {background:#E5B8B5;}
+.perf-result {padding:12px 0;border-bottom:1px solid var(--border);font-size:.9rem;}
+.perf-result:last-child {border:0;}.perf-result strong {display:block;font-size:1.6rem;}
+.st-key-performance_model_selector button {flex:1;min-height:48px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:0 4px;}
+.st-key-performance_model_selector button:nth-of-type(1) {--perf-model:var(--model-svm);}
+.st-key-performance_model_selector button:nth-of-type(2) {--perf-model:var(--model-ann);}
+.st-key-performance_model_selector button:nth-of-type(3) {--perf-model:var(--model-nb);}
+.st-key-performance_model_selector button:nth-of-type(4) {--perf-model:var(--model-dt);}
+.st-key-performance_model_selector button:is([aria-pressed="true"],[data-testid*="segmented_controlActive"]) {background:var(--perf-model,var(--credora-jade)) !important;color:#354A38 !important;}
+@media(max-width:700px){.perf-baseline-grid{grid-template-columns:1fr;}.perf-card{padding:12px;}.perf-matrix{font-size:.75rem;}.perf-cell .perf-number{font-size:1.4rem;}}
+
+/* Performance refinement */
+.perf-card h3 {font-size:1.18rem;}
+.perf-muted,.perf-chart-row,.perf-matrix {font-size:.96rem;}
+.perf-axis {font-size:.82rem;}
+.perf-table {font-size:1rem;}
+.perf-dot {width:14px;height:14px;}
+.perf-track i {border-left:2px dashed #527451;}
+.perf-cell small {font-size:.85rem;}
+.perf-cm-layout {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;}
+.perf-cm-layout .perf-card {display:flex;flex-direction:column;justify-content:center;}
+.perf-explain-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;}
+.perf-explain-item {display:flex;flex-direction:column;gap:4px;font-size:.94rem;}
+.perf-explain-item strong {font-size:1.65rem;}
+.perf-explain-item span {color:var(--muted);}
+.perf-alarm {color:#8C674A;}
+.st-key-performance_model_selector button:nth-of-type(1){--perf-model:#C4D9DF;}
+.st-key-performance_model_selector button:nth-of-type(2){--perf-model:#E5B8B5;}
+.st-key-performance_model_selector button:nth-of-type(3){--perf-model:#EBDDAD;}
+.st-key-performance_model_selector button:nth-of-type(4){--perf-model:#D6CBE2;}
+.st-key-performance_model_selector button:is([aria-pressed="true"],[data-testid*="segmented_controlActive"],[aria-checked="true"],[aria-selected="true"]) {background:var(--perf-model) !important;color:#354A38 !important;font-weight:600 !important;}
+@media(max-width:900px){.perf-cm-layout{grid-template-columns:1fr;}}
+
+/* Compact individual prediction cards — scoped to prediction results */
+.result-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 8px;}
+.result-grid .individual-result,.result-grid .mechanism-card {min-height:0;height:auto;padding:18px 22px;box-sizing:border-box;}
+.result-grid .result-class {font-size:clamp(25px,2.3vw,34px);line-height:1.15;margin:8px 0 3px;}
+.result-grid .result-divider {margin:10px 0;}
+.result-grid .result-score {font-size:34px;line-height:1.15;}
+.result-grid .individual-result p.result-label {margin:8px 0 0 !important;line-height:1.45;}
+.result-grid .mechanism-card {display:flex;flex-direction:column;justify-content:space-between;gap:6px;}
+.result-grid .mechanism-title {margin:4px 0;font-size:25px;}
+.result-grid .threshold-track {height:18px;margin:10px 8px 2px;}
+.result-grid .threshold-marker {top:-5px;height:28px;}
+.result-grid .score-marker {top:2px;}
+.result-grid .threshold-legend {font-size:12px;}
+.result-grid .mechanism-values {margin:6px 0;gap:12px;font-size:14px;}
+.result-grid .mechanism-values strong {font-size:32px;margin-top:2px;line-height:1.2;}
+.result-grid .analysis-muted {margin:0;font-size:13px;}
+.st-key-prediction_workspace .explanation-card {padding:14px 20px;}
+.st-key-prediction_workspace .explanation-card .form-heading {font-size:22px;margin:3px 0 5px;}
+@media(max-width:800px){.result-grid{grid-template-columns:1fr;}.result-grid .individual-result,.result-grid .mechanism-card{padding:16px;}}
+
+/* Integrated individual prediction — Revision 8 */
+.integrated-result {background:var(--surface);border-radius:14px;overflow:hidden;margin:8px 0 12px;}
+.integrated-hero {padding:20px 26px;}
+.integrated-hero .result-label {color:inherit;font-size:13px;}
+.integrated-hero-row {display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:8px;}
+.integrated-hero .result-class {font-size:clamp(25px,2.3vw,34px);line-height:1.2;margin:0 0 8px;}
+.integrated-interpretation {font-size:15px;line-height:1.5;}
+.integrated-score {text-align:center;border-left:1px solid rgba(53,74,56,.2);padding:4px 12px;}
+.integrated-score .result-score {color:inherit;font-size:34px;line-height:1.2;margin-bottom:5px;}
+.integrated-mechanism {padding:20px 26px;color:var(--text);}
+.integrated-mechanism-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:5px 0 12px;}
+.integrated-mechanism .mechanism-title {font-size:25px;margin:0;}
+.integrated-threshold {font-size:14px;display:flex;align-items:baseline;gap:10px;}
+.integrated-threshold strong {font-size:24px;font-variant-numeric:tabular-nums;}
+.integrated-mechanism .threshold-track {height:16px;margin:14px 8px 8px;}
+.integrated-mechanism .threshold-marker {top:-5px;height:26px;}
+.integrated-mechanism .score-marker {top:1px;}
+.integrated-mechanism .threshold-legend {font-size:12px;}
+.integrated-rule {font-size:14px;color:var(--muted);margin-top:14px;line-height:1.5;}
+@media(max-width:700px){.integrated-hero-row{grid-template-columns:1fr;gap:12px;}.integrated-score{text-align:left;border-left:0;border-top:1px solid rgba(53,74,56,.2);padding:12px 0 0;}.integrated-hero,.integrated-mechanism{padding:16px;}}
+
+/* Numerical decision rule — decision-score models only */
+.svm-comparison {display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:14px;align-items:center;margin:16px 0;}
+.svm-number {display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px;background:#E6EBDD;border-radius:10px;color:#354A38;font-size:14px;text-align:center;}
+.svm-number.svm-score {background:#C4D9DF;color:#304D60;}
+.svm-number strong {font-size:clamp(24px,2.4vw,34px);font-variant-numeric:tabular-nums;line-height:1.2;}
+.svm-operator {text-align:center;font-size:30px;color:#354A38;}
+.svm-rules {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.svm-rule {display:flex;flex-direction:column;gap:4px;border:1px solid #C4D2BD;border-radius:9px;padding:12px 16px;color:#61715B;font-size:14px;}
+.svm-rule strong {color:#354A38;}
+.svm-rule.svm-rule-active {background:#DFE8D7;border:1px solid #527451;}
+.svm-rule:nth-child(2).svm-rule-active {background:#EED3C6;border-color:#934A56;}
+.integrated-hero-row:has(>div:only-child) {grid-template-columns:1fr;}
+@media(max-width:600px){.svm-comparison{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px;}.svm-number{padding:10px 5px;font-size:12px;}.svm-rules{gap:8px;}.svm-rule{padding:10px;font-size:12px;}}
+
+/* Revision 10: SVM classification legend, not interactive cards */
+.svm-rules {gap:14px;margin-top:4px;}
+.svm-rule, .svm-rule.svm-rule-active, .svm-rule:nth-child(2).svm-rule-active {background:transparent;border:0;border-radius:0;padding:6px 0;gap:5px;}
+.svm-rule strong {display:flex;align-items:center;gap:9px;}
+.svm-rule strong::before {content:"";display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#B6D3AC;}
+.svm-rule:nth-child(2) strong::before {background:#E5B8B5;}
+.svm-rule > span {padding-left:19px;}
+.svm-rules + .integrated-rule {border-top:1px solid #C4D2BD;padding-top:12px;margin-top:10px;}
+
+/* Compact validation guidance */
+.validation-hint {font-size:12px; color:#61715B; line-height:1.35; margin:5px 2px 0;}
+
+@media (min-width: 641px) {
+    [data-testid="stColumn"]:has(.perf-card > .perf-number) > [data-testid="stVerticalBlock"] {
+        height: 100%;
+    }
+
+    [data-testid="stElementContainer"]:has(.perf-card > .perf-number),
+    [data-testid="stHtml"]:has(> .perf-card > .perf-number) {
+        display: flex;
+        flex: 1;
+    }
+
+    .perf-card:has(> .perf-number) {
+        flex: 1;
+    }
+}
+
+/* Credora home control */
+.st-key-credora_navigation .st-key-credora_home button {
+    display: block;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+    color: inherit !important;
+    opacity: 1;
+}
+
+.st-key-credora_navigation .st-key-credora_home button > div,
+.st-key-credora_navigation .st-key-credora_home [data-testid="stMarkdownContainer"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.st-key-credora_navigation .st-key-credora_home [data-testid="stMarkdownContainer"] {
+    margin-bottom: -1rem;
+}
+
+.st-key-credora_navigation .st-key-credora_home button p {
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.st-key-credora_navigation .st-key-credora_home button br {
+    display: none;
+}
+
+.st-key-credora_navigation .st-key-credora_home button em {
+    display: block;
+    font: italic 400 38px/1.1 var(--font-display);
+    letter-spacing: -1.5px;
+}
+
+.st-key-credora_navigation .st-key-credora_home button strong {
+    display: block;
+    font: 500 11px/1.6 "Source Sans", sans-serif;
+    letter-spacing: 1.4px;
+    opacity: 0.65;
+    margin-top: 5px;
+}
